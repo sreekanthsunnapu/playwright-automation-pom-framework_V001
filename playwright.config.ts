@@ -1,5 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 import baseURL from './config/configEnv';
+import 'dotenv/config';
 
 /**
  * Read environment variables from file.
