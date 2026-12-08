@@ -16,7 +16,7 @@ export const test=base.extend<AuthFixture>({
         await use(loginPage);
 
         //after the test body execution, control comes to here, we can implement teardown here
-        //page.close()
+        page.close()
     }
 })
 export {expect}
