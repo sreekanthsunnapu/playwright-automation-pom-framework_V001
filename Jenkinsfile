@@ -29,7 +29,17 @@ pipeline {
             steps {
                 script {
                     withEnv(["ENV=${params.ENV}"]) {
-                        bat 'npx playwright test'
+                        withCredentials([
+                            usernamePassword(
+                                credentialsId:'demoblaze-login',
+                                usernameVariable:'TEST_USERNAME',
+                                passwordVariable:'TEST_PASSWORD'
+                            )
+                        ]){
+                            echo "Executing tests on ${params.ENV}"
+                            bat 'npx playwright test'
+                        }
+                        
                     }
                 }
             }
