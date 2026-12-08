@@ -37,10 +37,16 @@ pipeline {
 
         stage('Publish Reports') {
             steps {
-                archiveArtifacts(
-                    artifacts: 'playwright-report/**',
-                    allowEmptyArchive: true
-                )
+                // archiveArtifacts(
+                //     artifacts: 'playwright-report/**',
+                //     allowEmptyArchive: true
+                // )
+
+                allure([
+                includeProperties: false,
+                jdk:'',
+                results:[[path:'allure-results']]
+                ])
             }
         }
     }
