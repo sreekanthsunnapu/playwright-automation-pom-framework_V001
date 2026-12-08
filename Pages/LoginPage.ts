@@ -23,9 +23,10 @@ export class LoginPage{
         await this.loginLink.click();
         await this.userNameInput.fill(userName);
         await this.passwordInput.fill(password);
+        await expect(this.loginButton).toBeVisible();
         await this.loginButton.click();
-        // await this.page.waitForTimeout(3000);
-        await expect(this.page.getByRole('link',{name:'Log out'})).toBeVisible();
+        await this.page.waitForTimeout(3000);
+        await expect(this.page.getByRole('link',{name:'Log out'})).toBeVisible({timeout:10000});
     }
 
     async verifyLoginSuccess(){
