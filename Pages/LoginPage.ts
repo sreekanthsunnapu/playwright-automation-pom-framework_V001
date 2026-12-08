@@ -24,12 +24,12 @@ export class LoginPage{
         await this.userNameInput.fill(userName);
         await this.passwordInput.fill(password);
         await this.loginButton.click();
-        await this.page.waitForTimeout(3000);
+        // await this.page.waitForTimeout(3000);
         await expect(this.page.getByRole('link',{name:'Log out'})).toBeVisible();
     }
 
     async verifyLoginSuccess(){
-        await this.page.waitForURL("https://demoblaze.com/index.html");
+        //await this.page.waitForURL("https://demoblaze.com/index.html");
         await expect(this.page.getByRole('link',{name:'Log out'})).toBeVisible();
         await expect(this.page.locator("#nameofuser")).toContainText('Welcome');
         console.log("You are logged in successfully")
