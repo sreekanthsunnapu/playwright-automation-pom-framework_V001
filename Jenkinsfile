@@ -1,37 +1,47 @@
-pipeline{
+
+pipeline {
     agent any
 
-    stages{
-
-        stage('Build'){
-            steps{
-                echo "Building the Project"
-                bat "npm ci"
-                bat "npx playwright install --with-deps "
-            }
-        }
-        stage('Test'){
-            steps{
-                echo "Testing the Projecct"
-                bat "npx playwright test"
-            }
-        }
+    parameters {
+        choice(
+            name: 'ENV',
+            choices: ['dev', 'qa', 'staging', 'uat'],
+            description: 'Select Environment'
+        )
     }
-    post{
-        always{
-            echo "Build Execution Complete"
-            //bat "allure generate allure-results --clean -o allure-reports" 
-            allure([
-                includeProperties: false,
-                jdk:'',
-                results:[[path:'allure-results']]
-            ])
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Checking out project code'
+            }
         }
-        success{
-            echo "Build Executed Successfully "
+
+        stage('Install Dependencies') {
+            steps {
+                bat 'npm ci'
+                bat 'npx playwright install --with-deps'
+            }
         }
-        failure{
-            echo "Build Failed"
+
+        stage('Run Playwright Tests') {
+            steps {
+                script {
+                    withEnv(["ENV=${params.ENV}"]) {
+                        bat 'npx playwright test'
+                    }
+                }
+            }
+        }
+
+        stage('Publish Reports') {
+            steps {
+                archiveArtifacts(
+                    artifacts: 'playwright-report/**',
+                    allowEmptyArchive: true
+                )
+            }
         }
     }
 }

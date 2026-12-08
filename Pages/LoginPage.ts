@@ -16,7 +16,8 @@ export class LoginPage{
     }
 
     async navigate(){
-        await this.page.goto("https://demoblaze.com/index.html")
+        //await this.page.goto("https://demoblaze.com/index.html")
+        await this.page.goto('/');
     }
     async login(userName:string,password:string){
         await this.loginLink.click();

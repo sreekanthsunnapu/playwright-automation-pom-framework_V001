@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import baseURL from './config/configEnv';
 
 /**
  * Read environment variables from file.
@@ -27,6 +28,7 @@ export default defineConfig({
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
+    baseURL:baseURL,
 
     //saves and retrieves the browser authentication related state
     storageState: 'auth.json',
