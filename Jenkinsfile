@@ -2,6 +2,11 @@
 pipeline {
     agent any
 
+    triggers{
+        // cron('H/5 * * * *')      //this is without the environmnt parameter
+        parameterizedCron('H/5 * * * * %ENV=qa')
+    }
+    
     parameters {
         choice(
             name: 'ENV',
