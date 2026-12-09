@@ -4,9 +4,12 @@ pipeline {
 
     triggers{
         // cron('H/5 * * * *')      //this is without the environmnt parameter
-        parameterizedCron('H/5 * * * * %ENV=qa')
+        // parameterizedCron('H/5 * * * * %ENV=qa')    //triggers the Jenkins Build every 5 min
+        parameterizedCron('''
+                H 10 * * 1 %ENV=qa
+        ''')            //This triggers the build 10AM on every Monday in qa
     }
-    
+
     parameters {
         choice(
             name: 'ENV',
